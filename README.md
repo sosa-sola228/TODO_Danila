@@ -4,6 +4,7 @@ Er диаграмма:
 
 <img width="406" height="339" alt="er" src="https://github.com/user-attachments/assets/2acb5771-b286-4c66-af66-789bd0a1ce7c" />
 
+
 Архитектура
 Domain — размещаем сущности и интерфейсы репозиториев.
 Application — сервисы с бизнес-логикой.
@@ -37,5 +38,3 @@ Web (HttpListener):
 •	Прикрутить авторизацию (самописное middleware).
 •	Создать эндпоинты для регистрации и авторизации.
 •	Протестировать всё через Postman.
-
-
