@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "GjdyJJ908z4=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\lolfe\\Desktop\\сырники\\сырники\\py\\Todo_Danila_deckstop\\Desktop\\Desktop.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\lolfe\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.15\\microsoft.extensions.dependencyinjection.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\lolfe\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.15\\microsoft.extensions.logging.abstractions.10.0.15.nupkg.sha512",
+    "C:\\Users\\lolfe\\.nuget\\packages\\mysqlconnector\\3.0.0\\mysqlconnector.3.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
