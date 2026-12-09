@@ -5,6 +5,9 @@ using TodoApp.Domain.Repositories;
 
 namespace TodoApp.Application.Services;
 
+/// <summary>
+/// Регистрация и вход пользователей: проверки логина и пароля, хеширование, выдача сущности пользователя.
+/// </summary>
 public class AuthService
 {
     private const int MinLoginLength = 3;
@@ -20,6 +23,13 @@ public class AuthService
         _hasher = hasher;
     }
 
+    /// <summary>
+    /// Зарегистрировать пользователя и вернуть созданную запись.
+    /// </summary>
+    /// <exception cref="ValidationException">
+    /// Логин короче 3 или длиннее 50 символов, содержит пробелы, уже занят,
+    /// либо пароль короче 6 символов.
+    /// </exception>
     public User Register(string? login, string? password)
     {
         login = (login ?? string.Empty).Trim();
@@ -56,6 +66,10 @@ public class AuthService
         return user;
     }
 
+    /// <summary>
+    /// Проверить логин и пароль и вернуть пользователя.
+    /// </summary>
+    /// <exception cref="AuthException">Пользователь не найден или пароль не подходит.</exception>
     public User Login(string? login, string? password)
     {
         User? user = _users.FindByLogin((login ?? string.Empty).Trim());
