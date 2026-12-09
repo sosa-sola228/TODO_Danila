@@ -1,4 +1,4 @@
-# Todo-List
+# Todo-List - Сергеев Данила 23-ИС-14
 
 ![Схема базы данных](https://github.com/user-attachments/assets/2acb5771-b286-4c66-af66-789bd0a1ce7c)
 
