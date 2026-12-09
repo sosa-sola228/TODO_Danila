@@ -7,7 +7,7 @@ using TodoApp.Web;
 
 string prefix = args.Length > 0 ? args[0] : "http://localhost:8080/";
 
-var connectionFactory = new MySqlConnectionFactory(MySqlConnectionFactory.DefaultConnectionString);
+var connectionFactory = new MySqlConnectionFactory(MySqlConnectionFactory.ResolveConnectionString());
 new DbInitializer(connectionFactory).EnsureCreated();
 
 var userRepository = new MySqlUserRepository(connectionFactory);
