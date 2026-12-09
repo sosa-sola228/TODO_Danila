@@ -1,0 +1,22 @@
+# Нормализация переводов строк: в репозитории храним LF, при checkout Git сам
+# подставит нужные окончания строк для Windows или macOS/Linux.
+* text=auto
+
+# Текстовые файлы проекта
+*.cs text
+*.csproj text
+*.slnx text
+*.md text
+*.sql text
+*.resx text
+*.json text
+*.yml text
+
+# Бинарные файлы: без построчных диффов и слияния
+*.mwb binary
+*.docx binary
+*.dll binary
+*.exe binary
+*.pdb binary
+*.png binary
+*.jpg binary
