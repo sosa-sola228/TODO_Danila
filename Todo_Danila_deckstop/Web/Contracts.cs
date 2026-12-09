@@ -13,3 +13,5 @@ public record TaskRequest(string? Header, string? BodyText, bool IsDone);
 public record TaskResponse(int Id, string Header, string BodyText, bool IsDone, DateTime CreatedAt);
 
 public record ErrorResponse(string Error);
+
+public record HealthResponse(string Status, DateTimeOffset Time);

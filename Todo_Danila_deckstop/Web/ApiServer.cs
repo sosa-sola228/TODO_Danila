@@ -39,6 +39,7 @@ public sealed class ApiServer
         _listener.Start();
 
         Console.WriteLine($"API запущен: {prefix}");
+        Console.WriteLine("GET    /health             — проверка доступности сервера");
         Console.WriteLine("POST   /api/auth/register  — регистрация");
         Console.WriteLine("POST   /api/auth/login     — вход, возвращает токен");
         Console.WriteLine("GET    /api/tasks          — задачи текущего пользователя");
@@ -73,6 +74,17 @@ public sealed class ApiServer
             if (method == "OPTIONS")
             {
                 WriteEmpty(context, 204);
+                return;
+            }
+            if (path == "/health")
+            {
+                if (method == "GET")
+                {
+                    WriteJson(context, 200, new HealthResponse("ok", DateTimeOffset.Now));
+                    return;
+                }
+
+                WriteJson(context, 405, new ErrorResponse("Метод не поддерживается для этого маршрута."));
                 return;
             }
 
