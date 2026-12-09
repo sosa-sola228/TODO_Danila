@@ -17,7 +17,7 @@ internal static class Program
 
         try
         {
-            var connectionFactory = new MySqlConnectionFactory(MySqlConnectionFactory.DefaultConnectionString);
+            var connectionFactory = new MySqlConnectionFactory(MySqlConnectionFactory.ResolveConnectionString());
             var userRepository = new MySqlUserRepository(connectionFactory);
             var taskRepository = new MySqlTaskRepository(connectionFactory);
             var passwordHasher = new PasswordHasher();
