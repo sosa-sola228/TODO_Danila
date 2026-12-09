@@ -25,6 +25,9 @@ public partial class TasksForm : Form
         lblUser.Text = user.IsAdmin ? $"{user.Login} · администратор" : user.Login;
         Text = $"Мои задачи — {user.Login}";
         cmbFilter.SelectedIndex = 0;
+
+        KeyPreview = true;
+        KeyDown += TasksForm_KeyDown;
     }
 
     public bool LogoutRequested { get; private set; }
@@ -319,6 +322,26 @@ public partial class TasksForm : Form
         if (e.RowIndex >= 0 && e.ColumnIndex != colDone.Index)
         {
             EditTask(CurrentTask());
+        }
+    }
+
+    private void TasksForm_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Control && e.KeyCode == Keys.N)
+        {
+            e.Handled = true;
+            btnAdd.PerformClick();
+        }
+        else if (e.Control && e.KeyCode == Keys.F)
+        {
+            e.Handled = true;
+            txtSearch.Focus();
+            txtSearch.SelectAll();
+        }
+        else if (e.KeyCode == Keys.F5)
+        {
+            e.Handled = true;
+            LoadTasks();
         }
     }
 
