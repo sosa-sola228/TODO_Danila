@@ -83,6 +83,20 @@ public class DbInitializer
                 "is_done",
                 "ALTER TABLE `tasks` ADD COLUMN `is_done` TINYINT(1) NOT NULL DEFAULT '0' AFTER `body_text`;");
 
+            EnsureIndex(
+                connection,
+                database,
+                "tasks",
+                "idx_tasks_owner_done",
+                "CREATE INDEX `idx_tasks_owner_done` ON `tasks` (`owner_id`, `is_done`);");
+
+            EnsureIndex(
+                connection,
+                database,
+                "tasks",
+                "idx_tasks_owner_created",
+                "CREATE INDEX `idx_tasks_owner_created` ON `tasks` (`owner_id`, `created_date`);");
+
             using var demoUser = new MySqlCommand(
                 "INSERT IGNORE INTO `users` (`login`, `pass_hash`, `is_admin`, `created_at`) " +
                 "VALUES (@login, @passHash, 0, NOW())",
@@ -111,6 +125,27 @@ public class DbInitializer
         if (Convert.ToInt32(check.ExecuteScalar()) == 0)
         {
             Execute(connection, alterSql);
+        }
+    }
+
+    private static void EnsureIndex(
+        MySqlConnection connection,
+        string database,
+        string table,
+        string index,
+        string createSql)
+    {
+        using var check = new MySqlCommand(
+            "SELECT COUNT(*) FROM `information_schema`.`STATISTICS` " +
+            "WHERE `TABLE_SCHEMA` = @database AND `TABLE_NAME` = @table AND `INDEX_NAME` = @index",
+            connection);
+        check.Parameters.AddWithValue("@database", database);
+        check.Parameters.AddWithValue("@table", table);
+        check.Parameters.AddWithValue("@index", index);
+
+        if (Convert.ToInt32(check.ExecuteScalar()) == 0)
+        {
+            Execute(connection, createSql);
         }
     }
 
