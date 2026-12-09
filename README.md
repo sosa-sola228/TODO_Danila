@@ -2,6 +2,30 @@
 
 ![Схема базы данных](https://github.com/user-attachments/assets/2acb5771-b286-4c66-af66-789bd0a1ce7c)
 
+## Требования
+
+- .NET SDK 10.0
+- MySQL Server 8.0, порт 3306
+
+## Запуск
+
+1. Запустить MySQL и проверить, что пользователь `root` с паролем `root` подключается к серверу.
+2. Параметры подключения по умолчанию лежат в `Todo_Danila_deckstop/Infrastructure/Data/MySqlConnectionFactory.cs` — при необходимости поправить сервер, пользователя, пароль или имя базы.
+3. Базу `taskmanagerdb`, таблицы `users` и `tasks` и демо-пользователя создавать вручную не нужно: при первом запуске всё делает `DbInitializer`.
+4. Настольная версия:
+
+   ```
+   dotnet run --project Todo_Danila_deckstop/Desktop
+   ```
+
+5. Веб-версия:
+
+   ```
+   dotnet run --project Todo_Danila_deckstop/Web -- http://localhost:8080/
+   ```
+
+Демо-доступ: логин `demo`, пароль `demo123`.
+
 ## Архитектура
 
 **Domain** — размещаем сущности и интерфейсы репозиториев.
